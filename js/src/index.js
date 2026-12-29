@@ -23,6 +23,7 @@ import CLIENT_WASM from "@finos/perspective-viewer/dist/wasm/perspective-viewer.
 import wasm from "parquet-wasm/esm/parquet_wasm_bg.wasm";
 
 import {PerspectiveWidget} from "./psp_widget";
+import {onEdit} from "./utils";
 
 await Promise.all([perspective.init_server(fetch(SERVER_WASM)), perspective_viewer.init_client(fetch(CLIENT_WASM))]);
 
@@ -96,7 +97,7 @@ export class PerspectiveDocumentWidget extends DocumentWidget {
 
         // create a flat view
         const view = await table.view();
-        view.on_update(async () => {
+        onEdit(view, await this._psp.getEditPort(), async () => {
           // TODO
           if (this._type === "parquet") {
             const result = await view.to_arrow();

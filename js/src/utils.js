@@ -10,3 +10,11 @@
 export const MIME_TYPE = "application/psp+json";
 export const PSP_CLASS = "PSPViewer";
 export const PSP_CONTAINER_CLASS = "PSPContainer";
+
+export function onEdit(view, editPort, save) {
+  view.on_update(({port_id}) => {
+    if (port_id === editPort) {
+      return save();
+    }
+  });
+}
