@@ -8,3 +8,4 @@ overrides:
   domutils: "^4.1.0"
   renderkid>css-select: "^7.0.0"
   webpack: "5.76.1"
+  mermaid@11>katex: "^0.18.2"
